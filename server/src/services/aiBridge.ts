@@ -37,8 +37,11 @@ import {
 } from '../../../shared/verificationEngine';
 import { taraStore } from '../config/store';
 
-const LEGACY_LOGS_DIR = path.resolve(process.cwd(), 'data', 'logs');
-const LEGACY_DATASET_DIR = path.resolve(process.cwd(), 'data', 'dataset');
+const LEGACY_DATA_ROOT = process.env.VERCEL
+  ? path.join('/tmp', 'tara-data')
+  : path.resolve(process.cwd(), 'data');
+const LEGACY_LOGS_DIR = path.join(LEGACY_DATA_ROOT, 'logs');
+const LEGACY_DATASET_DIR = path.join(LEGACY_DATA_ROOT, 'dataset');
 
 function normalizeLegacySlug(name: string): string {
   return name.toLowerCase().trim().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '') || 'default';

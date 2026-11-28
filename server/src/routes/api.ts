@@ -42,7 +42,9 @@ import { aiBridge } from '../services/aiBridge';
 
 export const apiRouter = express.Router();
 
-const UPLOADS_ROOT = path.resolve(process.cwd(), 'uploads');
+const UPLOADS_ROOT = process.env.VERCEL
+  ? path.join('/tmp', 'tara-uploads')
+  : path.resolve(process.cwd(), 'uploads');
 const RECORDINGS_DIR = path.join(UPLOADS_ROOT, 'recordings');
 const DATASETS_DIR = path.join(UPLOADS_ROOT, 'datasets');
 fs.mkdirSync(RECORDINGS_DIR, { recursive: true });

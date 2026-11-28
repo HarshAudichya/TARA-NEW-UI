@@ -38,7 +38,9 @@ export interface TaraDatabaseState {
   };
 }
 
-const DATA_DIR = path.resolve(process.cwd(), 'data');
+const DATA_DIR = process.env.VERCEL
+  ? path.join('/tmp', 'tara-data')
+  : path.resolve(process.cwd(), 'data');
 const STORE_PATH = path.join(DATA_DIR, 'tara-db.json');
 
 function ensureLegacyExperimentsSeeded(state: TaraDatabaseState): boolean {
