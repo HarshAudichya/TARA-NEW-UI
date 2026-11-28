@@ -1,0 +1,6 @@
+{
+  "name": "TARA — Task-Aware Astronaut Recognition Assistant",
+  "description": "AI-powered astronaut activity recognition, human-object interaction analysis, and experiment procedural verification platform for the Bharatiya Antariksh Station (BAS).",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

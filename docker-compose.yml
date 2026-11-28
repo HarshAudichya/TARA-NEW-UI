@@ -1,0 +1,44 @@
+services:
+  mongodb:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - tara_mongo_data:/data/db
+
+  tara-ai-service:
+    build:
+      context: ./ai-service
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - AI_SERVICE_HOST=0.0.0.0
+      - AI_SERVICE_PORT=8000
+      - TARA_BACKEND_URL=http://tara-app:3000
+
+  tara-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    depends_on:
+      - mongodb
+      - tara-ai-service
+    environment:
+      - PORT=3000
+      - MONGODB_URI=mongodb://mongodb:27017/tara_bas
+      - AI_SERVICE_URL=http://tara-ai-service:8000
+      - JWT_SECRET=${JWT_SECRET:-change-me-in-production}
+    volumes:
+      - tara_uploads:/app/uploads
+      - tara_data:/app/data
+
+volumes:
+  tara_mongo_data:
+  tara_uploads:
+  tara_data:
