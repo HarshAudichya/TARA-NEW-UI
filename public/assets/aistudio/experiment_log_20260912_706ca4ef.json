@@ -1,0 +1,1394 @@
+[
+  {
+    "timestamp": "2026-09-12 09:25:32",
+    "step_id": 1,
+    "expected_activity": "Pick Up Phone",
+    "detected_activity": "Pick Up Phone",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:25:33",
+    "step_id": 2,
+    "expected_activity": "Hold Phone",
+    "detected_activity": "Hold Phone",
+    "confidence": 0.96,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:25:35",
+    "step_id": 3,
+    "expected_activity": "Put Phone Down",
+    "detected_activity": "Put Phone Down",
+    "confidence": 0.93,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:25:46",
+    "step_id": 4,
+    "expected_activity": "Pick Up Bottle",
+    "detected_activity": "Pick Up Bottle",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:25:48",
+    "step_id": 5,
+    "expected_activity": "Hold Bottle",
+    "detected_activity": "Hold Bottle",
+    "confidence": 0.96,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:25:49",
+    "step_id": 6,
+    "expected_activity": "Put Bottle Down",
+    "detected_activity": "Put Bottle Down",
+    "confidence": 0.93,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:25:51",
+    "step_id": 7,
+    "expected_activity": "Move Toward Chair",
+    "detected_activity": "Move Toward Chair",
+    "confidence": 0.9,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:25:55",
+    "step_id": 8,
+    "expected_activity": "Sit On Chair",
+    "detected_activity": "Sit On Chair",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:25:56",
+    "step_id": 9,
+    "expected_activity": "Stand From Chair",
+    "detected_activity": "Stand From Chair",
+    "confidence": 0.94,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:36:33",
+    "step_id": 1,
+    "expected_activity": "Pick Up Phone",
+    "detected_activity": "Stand",
+    "confidence": 0.95,
+    "status": "OUT_OF_SEQUENCE"
+  },
+  {
+    "timestamp": "2026-09-12 09:36:44",
+    "step_id": 1,
+    "expected_activity": "Pick Up Phone",
+    "detected_activity": "Pick Up Phone",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:36:46",
+    "step_id": 2,
+    "expected_activity": "Hold Phone",
+    "detected_activity": "Hold Phone",
+    "confidence": 0.96,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:36:51",
+    "step_id": 3,
+    "expected_activity": "Put Phone Down",
+    "detected_activity": "Put Phone Down",
+    "confidence": 0.93,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:36:55",
+    "step_id": 4,
+    "expected_activity": "Pick Up Bottle",
+    "detected_activity": "Pick Up Bottle",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:37:09",
+    "step_id": 5,
+    "expected_activity": "Hold Bottle",
+    "detected_activity": "Hold Bottle",
+    "confidence": 0.96,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:37:14",
+    "step_id": 6,
+    "expected_activity": "Put Bottle Down",
+    "detected_activity": "Put Bottle Down",
+    "confidence": 0.93,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:37:16",
+    "step_id": 7,
+    "expected_activity": "Move Toward Chair",
+    "detected_activity": "Move Toward Chair",
+    "confidence": 0.9,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:37:17",
+    "step_id": 8,
+    "expected_activity": "Sit On Chair",
+    "detected_activity": "Sit On Chair",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:37:18",
+    "step_id": 9,
+    "expected_activity": "Stand From Chair",
+    "detected_activity": "Stand From Chair",
+    "confidence": 0.94,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:49:33",
+    "step_id": 1,
+    "expected_activity": "Pick Up Phone",
+    "detected_activity": "Pick Up Phone",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:50:58",
+    "step_id": 1,
+    "expected_activity": "Pick Up Phone",
+    "detected_activity": "Pick Up Phone",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:51:05",
+    "step_id": 2,
+    "expected_activity": "Hold Phone",
+    "detected_activity": "Hold Phone",
+    "confidence": 0.96,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:51:06",
+    "step_id": 3,
+    "expected_activity": "Put Phone Down",
+    "detected_activity": "Put Phone Down",
+    "confidence": 0.93,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:51:08",
+    "step_id": 4,
+    "expected_activity": "Pick Up Bottle",
+    "detected_activity": "Pick Up Bottle",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:51:10",
+    "step_id": 5,
+    "expected_activity": "Hold Bottle",
+    "detected_activity": "Hold Bottle",
+    "confidence": 0.96,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:51:11",
+    "step_id": 6,
+    "expected_activity": "Put Bottle Down",
+    "detected_activity": "Put Bottle Down",
+    "confidence": 0.93,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:51:12",
+    "step_id": 7,
+    "expected_activity": "Move Toward Chair",
+    "detected_activity": "Move Toward Chair",
+    "confidence": 0.9,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:51:13",
+    "step_id": 8,
+    "expected_activity": "Sit On Chair",
+    "detected_activity": "Sit On Chair",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:51:15",
+    "step_id": 9,
+    "expected_activity": "Stand From Chair",
+    "detected_activity": "Stand From Chair",
+    "confidence": 0.94,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:55:31",
+    "step_id": 1,
+    "expected_activity": "Pick Up Phone",
+    "detected_activity": "Pick Up Phone",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:55:33",
+    "step_id": 2,
+    "expected_activity": "Hold Phone",
+    "detected_activity": "Hold Phone",
+    "confidence": 0.96,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:55:34",
+    "step_id": 3,
+    "expected_activity": "Put Phone Down",
+    "detected_activity": "Put Phone Down",
+    "confidence": 0.93,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:55:36",
+    "step_id": 4,
+    "expected_activity": "Pick Up Bottle",
+    "detected_activity": "Pick Up Bottle",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:55:48",
+    "step_id": 5,
+    "expected_activity": "Hold Bottle",
+    "detected_activity": "Hold Bottle",
+    "confidence": 0.96,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:55:50",
+    "step_id": 6,
+    "expected_activity": "Put Bottle Down",
+    "detected_activity": "Put Bottle Down",
+    "confidence": 0.93,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:55:55",
+    "step_id": 7,
+    "expected_activity": "Move Toward Chair",
+    "detected_activity": "Move Toward Chair",
+    "confidence": 0.9,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:55:57",
+    "step_id": 8,
+    "expected_activity": "Sit On Chair",
+    "detected_activity": "Sit On Chair",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:55:58",
+    "step_id": 9,
+    "expected_activity": "Stand From Chair",
+    "detected_activity": "Stand From Chair",
+    "confidence": 0.94,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:57:43",
+    "step_id": 1,
+    "expected_activity": "Pick Up Phone",
+    "detected_activity": "Pick Up Phone",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:57:44",
+    "step_id": 2,
+    "expected_activity": "Hold Phone",
+    "detected_activity": "Hold Phone",
+    "confidence": 0.96,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:57:52",
+    "step_id": 1,
+    "expected_activity": "Pick Up Phone",
+    "detected_activity": "Pick Up Phone",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:57:54",
+    "step_id": 2,
+    "expected_activity": "Hold Phone",
+    "detected_activity": "Hold Phone",
+    "confidence": 0.96,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:57:55",
+    "step_id": 3,
+    "expected_activity": "Put Phone Down",
+    "detected_activity": "Put Phone Down",
+    "confidence": 0.93,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:58:05",
+    "step_id": 4,
+    "expected_activity": "Pick Up Bottle",
+    "detected_activity": "Pick Up Bottle",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:58:07",
+    "step_id": 5,
+    "expected_activity": "Hold Bottle",
+    "detected_activity": "Hold Bottle",
+    "confidence": 0.96,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:58:09",
+    "step_id": 6,
+    "expected_activity": "Put Bottle Down",
+    "detected_activity": "Put Bottle Down",
+    "confidence": 0.93,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:58:10",
+    "step_id": 7,
+    "expected_activity": "Move Toward Chair",
+    "detected_activity": "Move Toward Chair",
+    "confidence": 0.9,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:58:11",
+    "step_id": 8,
+    "expected_activity": "Sit On Chair",
+    "detected_activity": "Sit On Chair",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 09:58:13",
+    "step_id": 9,
+    "expected_activity": "Stand From Chair",
+    "detected_activity": "Stand From Chair",
+    "confidence": 0.94,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 10:04:13",
+    "step_id": 1,
+    "expected_activity": "Pick Up Phone",
+    "detected_activity": "Pick Up Phone",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 10:04:14",
+    "step_id": 2,
+    "expected_activity": "Hold Phone",
+    "detected_activity": "Hold Phone",
+    "confidence": 0.96,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 10:04:15",
+    "step_id": 3,
+    "expected_activity": "Put Phone Down",
+    "detected_activity": "Put Phone Down",
+    "confidence": 0.93,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 10:04:18",
+    "step_id": 4,
+    "expected_activity": "Pick Up Bottle",
+    "detected_activity": "Pick Up Bottle",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 10:04:20",
+    "step_id": 5,
+    "expected_activity": "Hold Bottle",
+    "detected_activity": "Hold Bottle",
+    "confidence": 0.96,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 10:04:21",
+    "step_id": 6,
+    "expected_activity": "Put Bottle Down",
+    "detected_activity": "Put Bottle Down",
+    "confidence": 0.93,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 10:04:35",
+    "step_id": 7,
+    "expected_activity": "Move Toward Chair",
+    "detected_activity": "Move Toward Chair",
+    "confidence": 0.9,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 10:04:36",
+    "step_id": 8,
+    "expected_activity": "Sit On Chair",
+    "detected_activity": "Sit On Chair",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 10:04:37",
+    "step_id": 9,
+    "expected_activity": "Stand From Chair",
+    "detected_activity": "Stand From Chair",
+    "confidence": 0.94,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 10:05:01",
+    "step_id": 1,
+    "expected_activity": "Pick Up Phone",
+    "detected_activity": "Pick Up Phone",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 10:05:07",
+    "step_id": 2,
+    "expected_activity": "Hold Phone",
+    "detected_activity": "Hold Phone",
+    "confidence": 0.96,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 10:05:34",
+    "step_id": 3,
+    "expected_activity": "Put Phone Down",
+    "detected_activity": "Put Phone Down",
+    "confidence": 0.93,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 10:26:05",
+    "step_id": 1,
+    "expected_activity": "Pick Up Phone",
+    "detected_activity": "Pick Up Phone",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 10:26:07",
+    "step_id": 2,
+    "expected_activity": "Hold Phone",
+    "detected_activity": "Hold Phone",
+    "confidence": 0.96,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 10:26:08",
+    "step_id": 3,
+    "expected_activity": "Put Phone Down",
+    "detected_activity": "Put Phone Down",
+    "confidence": 0.93,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 10:26:10",
+    "step_id": 4,
+    "expected_activity": "Pick Up Bottle",
+    "detected_activity": "Pick Up Bottle",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 10:26:42",
+    "step_id": 5,
+    "expected_activity": "Hold Bottle",
+    "detected_activity": "Hold Bottle",
+    "confidence": 0.96,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 10:26:43",
+    "step_id": 6,
+    "expected_activity": "Put Bottle Down",
+    "detected_activity": "Put Bottle Down",
+    "confidence": 0.93,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 10:26:48",
+    "step_id": 7,
+    "expected_activity": "Move Toward Chair",
+    "detected_activity": "Move Toward Chair",
+    "confidence": 0.9,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 10:26:58",
+    "step_id": 8,
+    "expected_activity": "Sit On Chair",
+    "detected_activity": "Sit On Chair",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 10:27:00",
+    "step_id": 9,
+    "expected_activity": "Stand From Chair",
+    "detected_activity": "Sit On Chair",
+    "confidence": 0.94,
+    "status": "OUT_OF_SEQUENCE"
+  },
+  {
+    "timestamp": "2026-09-12 10:27:02",
+    "step_id": 9,
+    "expected_activity": "Stand From Chair",
+    "detected_activity": "Stand From Chair",
+    "confidence": 0.94,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 10:43:53",
+    "step_id": 1,
+    "expected_activity": "Pick Up Phone",
+    "detected_activity": "Pick Up Phone",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 10:43:54",
+    "step_id": 2,
+    "expected_activity": "Hold Phone",
+    "detected_activity": "Hold Phone",
+    "confidence": 0.96,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 10:43:56",
+    "step_id": 3,
+    "expected_activity": "Put Phone Down",
+    "detected_activity": "Put Phone Down",
+    "confidence": 0.93,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 10:47:18",
+    "step_id": 1,
+    "expected_activity": "Pick Up Phone",
+    "detected_activity": "Pick Up Phone",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 10:47:33",
+    "step_id": 2,
+    "expected_activity": "Hold Phone",
+    "detected_activity": "Hold Phone",
+    "confidence": 0.96,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:00:08",
+    "step_id": 1,
+    "expected_activity": "Pick Up Phone",
+    "detected_activity": "Pick Up Phone",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:00:10",
+    "step_id": 2,
+    "expected_activity": "Hold Phone",
+    "detected_activity": "Hold Phone",
+    "confidence": 0.96,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:00:11",
+    "step_id": 3,
+    "expected_activity": "Put Phone Down",
+    "detected_activity": "Put Phone Down",
+    "confidence": 0.93,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:00:23",
+    "step_id": 4,
+    "expected_activity": "Pick Up Bottle",
+    "detected_activity": "Pick Up Bottle",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:17:31",
+    "step_id": 1,
+    "expected_activity": "Pick Up Phone",
+    "detected_activity": "Pick Up Phone",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:17:33",
+    "step_id": 2,
+    "expected_activity": "Hold Phone",
+    "detected_activity": "Hold Phone",
+    "confidence": 0.96,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:17:48",
+    "step_id": 3,
+    "expected_activity": "Put Phone Down",
+    "detected_activity": "Put Phone Down",
+    "confidence": 0.93,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:17:57",
+    "step_id": 4,
+    "expected_activity": "Pick Up Bottle",
+    "detected_activity": "Pick Up Bottle",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:18:07",
+    "step_id": 5,
+    "expected_activity": "Hold Bottle",
+    "detected_activity": "Hold Bottle",
+    "confidence": 0.96,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:18:09",
+    "step_id": 6,
+    "expected_activity": "Put Bottle Down",
+    "detected_activity": "Put Bottle Down",
+    "confidence": 0.93,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:18:11",
+    "step_id": 7,
+    "expected_activity": "Move Toward Chair",
+    "detected_activity": "Move Toward Chair",
+    "confidence": 0.9,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:18:12",
+    "step_id": 8,
+    "expected_activity": "Sit On Chair",
+    "detected_activity": "Sit On Chair",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:18:13",
+    "step_id": 9,
+    "expected_activity": "Stand From Chair",
+    "detected_activity": "Stand From Chair",
+    "confidence": 0.94,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:18:25",
+    "step_id": 1,
+    "expected_activity": "Pick Up Phone",
+    "detected_activity": "Pick Up Phone",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:18:26",
+    "step_id": 2,
+    "expected_activity": "Hold Phone",
+    "detected_activity": "Hold Phone",
+    "confidence": 0.96,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:18:28",
+    "step_id": 3,
+    "expected_activity": "Put Phone Down",
+    "detected_activity": "Put Phone Down",
+    "confidence": 0.93,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:18:29",
+    "step_id": 4,
+    "expected_activity": "Pick Up Bottle",
+    "detected_activity": "Pick Up Bottle",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:18:31",
+    "step_id": 5,
+    "expected_activity": "Hold Bottle",
+    "detected_activity": "Hold Bottle",
+    "confidence": 0.96,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:18:32",
+    "step_id": 6,
+    "expected_activity": "Put Bottle Down",
+    "detected_activity": "Put Bottle Down",
+    "confidence": 0.93,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:18:33",
+    "step_id": 7,
+    "expected_activity": "Move Toward Chair",
+    "detected_activity": "Move Toward Chair",
+    "confidence": 0.9,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:18:35",
+    "step_id": 8,
+    "expected_activity": "Sit On Chair",
+    "detected_activity": "Move Toward Chair",
+    "confidence": 0.95,
+    "status": "OUT_OF_SEQUENCE"
+  },
+  {
+    "timestamp": "2026-09-12 11:18:36",
+    "step_id": 8,
+    "expected_activity": "Sit On Chair",
+    "detected_activity": "Sit On Chair",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:18:48",
+    "step_id": 1,
+    "expected_activity": "Pick Up Phone",
+    "detected_activity": "Pick Up Phone",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:18:49",
+    "step_id": 2,
+    "expected_activity": "Hold Phone",
+    "detected_activity": "Hold Phone",
+    "confidence": 0.96,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:18:52",
+    "step_id": 3,
+    "expected_activity": "Put Phone Down",
+    "detected_activity": "Put Phone Down",
+    "confidence": 0.93,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:18:55",
+    "step_id": 4,
+    "expected_activity": "Pick Up Bottle",
+    "detected_activity": "Pick Up Bottle",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:19:00",
+    "step_id": 5,
+    "expected_activity": "Hold Bottle",
+    "detected_activity": "Hold Bottle",
+    "confidence": 0.96,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:19:08",
+    "step_id": 6,
+    "expected_activity": "Put Bottle Down",
+    "detected_activity": "Put Bottle Down",
+    "confidence": 0.93,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:19:10",
+    "step_id": 7,
+    "expected_activity": "Move Toward Chair",
+    "detected_activity": "Move Toward Chair",
+    "confidence": 0.9,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:19:11",
+    "step_id": 8,
+    "expected_activity": "Sit On Chair",
+    "detected_activity": "Sit On Chair",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:19:12",
+    "step_id": 9,
+    "expected_activity": "Stand From Chair",
+    "detected_activity": "Stand From Chair",
+    "confidence": 0.94,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:19:38",
+    "step_id": 1,
+    "expected_activity": "Pick Up Phone",
+    "detected_activity": "Pick Up Phone",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:19:39",
+    "step_id": 2,
+    "expected_activity": "Hold Phone",
+    "detected_activity": "Hold Phone",
+    "confidence": 0.96,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:19:43",
+    "step_id": 3,
+    "expected_activity": "Put Phone Down",
+    "detected_activity": "Put Phone Down",
+    "confidence": 0.93,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:19:52",
+    "step_id": 4,
+    "expected_activity": "Pick Up Bottle",
+    "detected_activity": "Pick Up Bottle",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:19:54",
+    "step_id": 5,
+    "expected_activity": "Hold Bottle",
+    "detected_activity": "Hold Bottle",
+    "confidence": 0.96,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:19:57",
+    "step_id": 6,
+    "expected_activity": "Put Bottle Down",
+    "detected_activity": "Put Bottle Down",
+    "confidence": 0.93,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:19:59",
+    "step_id": 7,
+    "expected_activity": "Move Toward Chair",
+    "detected_activity": "Move Toward Chair",
+    "confidence": 0.9,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:20:00",
+    "step_id": 8,
+    "expected_activity": "Sit On Chair",
+    "detected_activity": "Sit On Chair",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:20:04",
+    "step_id": 9,
+    "expected_activity": "Stand From Chair",
+    "detected_activity": "Stand From Chair",
+    "confidence": 0.94,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:20:22",
+    "step_id": 1,
+    "expected_activity": "Stand",
+    "detected_activity": "Stand",
+    "confidence": 0.92,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:20:24",
+    "step_id": 2,
+    "expected_activity": "Raise Both Hands",
+    "detected_activity": "Stand",
+    "confidence": 0.86,
+    "status": "OUT_OF_SEQUENCE"
+  },
+  {
+    "timestamp": "2026-09-12 11:20:25",
+    "step_id": 2,
+    "expected_activity": "Raise Both Hands",
+    "detected_activity": "Raise Both Hands",
+    "confidence": 0.96,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:20:26",
+    "step_id": 3,
+    "expected_activity": "Hands Together",
+    "detected_activity": "Hands Together",
+    "confidence": 0.94,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:20:27",
+    "step_id": 4,
+    "expected_activity": "Raise Right Hand",
+    "detected_activity": "Raise Right Hand",
+    "confidence": 0.94,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:20:29",
+    "step_id": 5,
+    "expected_activity": "Sit",
+    "detected_activity": "Sit",
+    "confidence": 0.91,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:20:31",
+    "step_id": 6,
+    "expected_activity": "Stand",
+    "detected_activity": "Stand",
+    "confidence": 0.92,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:20:33",
+    "step_id": 7,
+    "expected_activity": "Raise Left Hand",
+    "detected_activity": "Stand",
+    "confidence": 0.86,
+    "status": "OUT_OF_SEQUENCE"
+  },
+  {
+    "timestamp": "2026-09-12 11:20:35",
+    "step_id": 7,
+    "expected_activity": "Raise Left Hand",
+    "detected_activity": "Stand",
+    "confidence": 0.86,
+    "status": "OUT_OF_SEQUENCE"
+  },
+  {
+    "timestamp": "2026-09-12 11:20:37",
+    "step_id": 7,
+    "expected_activity": "Raise Left Hand",
+    "detected_activity": "Stand",
+    "confidence": 0.86,
+    "status": "OUT_OF_SEQUENCE"
+  },
+  {
+    "timestamp": "2026-09-12 11:20:38",
+    "step_id": 7,
+    "expected_activity": "Raise Left Hand",
+    "detected_activity": "Raise Left Hand",
+    "confidence": 0.94,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:21:10",
+    "step_id": 1,
+    "expected_activity": "Pick Up Phone",
+    "detected_activity": "Pick Up Phone",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:21:12",
+    "step_id": 2,
+    "expected_activity": "Hold Phone",
+    "detected_activity": "Hold Phone",
+    "confidence": 0.96,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:21:14",
+    "step_id": 3,
+    "expected_activity": "Put Phone Down",
+    "detected_activity": "Put Phone Down",
+    "confidence": 0.93,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:21:15",
+    "step_id": 4,
+    "expected_activity": "Pick Up Bottle",
+    "detected_activity": "Pick Up Bottle",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:21:16",
+    "step_id": 5,
+    "expected_activity": "Hold Bottle",
+    "detected_activity": "Hold Bottle",
+    "confidence": 0.96,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:21:18",
+    "step_id": 6,
+    "expected_activity": "Put Bottle Down",
+    "detected_activity": "Put Bottle Down",
+    "confidence": 0.93,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:21:19",
+    "step_id": 7,
+    "expected_activity": "Move Toward Chair",
+    "detected_activity": "Move Toward Chair",
+    "confidence": 0.9,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:21:20",
+    "step_id": 8,
+    "expected_activity": "Sit On Chair",
+    "detected_activity": "Sit On Chair",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:21:21",
+    "step_id": 9,
+    "expected_activity": "Stand From Chair",
+    "detected_activity": "Stand From Chair",
+    "confidence": 0.94,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:22:03",
+    "step_id": 1,
+    "expected_activity": "Pick Up Phone",
+    "detected_activity": "Pick Up Phone",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:22:04",
+    "step_id": 2,
+    "expected_activity": "Hold Phone",
+    "detected_activity": "Hold Phone",
+    "confidence": 0.96,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:22:09",
+    "step_id": 3,
+    "expected_activity": "Put Phone Down",
+    "detected_activity": "Put Phone Down",
+    "confidence": 0.93,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:23:04",
+    "step_id": 1,
+    "expected_activity": "Pick Up Phone",
+    "detected_activity": "Pick Up Phone",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:23:05",
+    "step_id": 2,
+    "expected_activity": "Hold Phone",
+    "detected_activity": "Hold Phone",
+    "confidence": 0.96,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:25:01",
+    "step_id": 1,
+    "expected_activity": "Pick Up Phone",
+    "detected_activity": "Pick Up Phone",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:25:03",
+    "step_id": 2,
+    "expected_activity": "Hold Phone",
+    "detected_activity": "Hold Phone",
+    "confidence": 0.96,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:25:04",
+    "step_id": 3,
+    "expected_activity": "Put Phone Down",
+    "detected_activity": "Put Phone Down",
+    "confidence": 0.93,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:25:06",
+    "step_id": 4,
+    "expected_activity": "Pick Up Bottle",
+    "detected_activity": "Pick Up Bottle",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:25:07",
+    "step_id": 5,
+    "expected_activity": "Hold Bottle",
+    "detected_activity": "Hold Bottle",
+    "confidence": 0.96,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:25:25",
+    "step_id": 6,
+    "expected_activity": "Put Bottle Down",
+    "detected_activity": "Put Bottle Down",
+    "confidence": 0.93,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:25:27",
+    "step_id": 7,
+    "expected_activity": "Move Toward Chair",
+    "detected_activity": "Move Toward Chair",
+    "confidence": 0.9,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:25:28",
+    "step_id": 8,
+    "expected_activity": "Sit On Chair",
+    "detected_activity": "Sit On Chair",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:25:29",
+    "step_id": 9,
+    "expected_activity": "Stand From Chair",
+    "detected_activity": "Stand From Chair",
+    "confidence": 0.94,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:31:05",
+    "step_id": 1,
+    "expected_activity": "Approach Outer Box",
+    "detected_activity": "Approach Outer Box",
+    "confidence": 0.94,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:32:12",
+    "step_id": 1,
+    "expected_activity": "Pick Up Phone",
+    "detected_activity": "Pick Up Phone",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:32:13",
+    "step_id": 2,
+    "expected_activity": "Hold Phone",
+    "detected_activity": "Hold Phone",
+    "confidence": 0.96,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:32:17",
+    "step_id": 3,
+    "expected_activity": "Put Phone Down",
+    "detected_activity": "Put Phone Down",
+    "confidence": 0.93,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:32:19",
+    "step_id": 4,
+    "expected_activity": "Pick Up Bottle",
+    "detected_activity": "Pick Up Bottle",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:32:20",
+    "step_id": 5,
+    "expected_activity": "Hold Bottle",
+    "detected_activity": "Hold Bottle",
+    "confidence": 0.96,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:32:22",
+    "step_id": 6,
+    "expected_activity": "Put Bottle Down",
+    "detected_activity": "Put Bottle Down",
+    "confidence": 0.93,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:32:26",
+    "step_id": 7,
+    "expected_activity": "Move Toward Chair",
+    "detected_activity": "Move Toward Chair",
+    "confidence": 0.9,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:32:27",
+    "step_id": 8,
+    "expected_activity": "Sit On Chair",
+    "detected_activity": "Sit On Chair",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 11:32:29",
+    "step_id": 9,
+    "expected_activity": "Stand From Chair",
+    "detected_activity": "Stand From Chair",
+    "confidence": 0.94,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 14:00:12",
+    "step_id": 1,
+    "expected_activity": "Pick Up Phone",
+    "detected_activity": "Pick Up Phone",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 14:00:14",
+    "step_id": 2,
+    "expected_activity": "Hold Phone",
+    "detected_activity": "Hold Phone",
+    "confidence": 0.96,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 14:00:15",
+    "step_id": 3,
+    "expected_activity": "Put Phone Down",
+    "detected_activity": "Put Phone Down",
+    "confidence": 0.93,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 14:00:23",
+    "step_id": 4,
+    "expected_activity": "Pick Up Bottle",
+    "detected_activity": "Pick Up Bottle",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 14:00:24",
+    "step_id": 5,
+    "expected_activity": "Hold Bottle",
+    "detected_activity": "Hold Bottle",
+    "confidence": 0.96,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 14:00:26",
+    "step_id": 6,
+    "expected_activity": "Put Bottle Down",
+    "detected_activity": "Put Bottle Down",
+    "confidence": 0.93,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 14:00:31",
+    "step_id": 7,
+    "expected_activity": "Move Toward Chair",
+    "detected_activity": "Move Toward Chair",
+    "confidence": 0.9,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 14:00:43",
+    "step_id": 8,
+    "expected_activity": "Sit On Chair",
+    "detected_activity": "Sit On Chair",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 14:00:47",
+    "step_id": 9,
+    "expected_activity": "Stand From Chair",
+    "detected_activity": "Stand From Chair",
+    "confidence": 0.94,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 14:02:47",
+    "step_id": 1,
+    "expected_activity": "Pick Up Phone",
+    "detected_activity": "Pick Up Phone",
+    "confidence": 0.95,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 14:02:50",
+    "step_id": 2,
+    "expected_activity": "Hold Phone",
+    "detected_activity": "Hold Phone",
+    "confidence": 0.96,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 14:03:15",
+    "step_id": 3,
+    "expected_activity": "Raise Phone",
+    "detected_activity": "Raise Phone",
+    "confidence": 0.92,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 14:03:17",
+    "step_id": 4,
+    "expected_activity": "Bring Phone Near Face",
+    "detected_activity": "Bring Phone Near Face",
+    "confidence": 0.91,
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-09-12 14:03:19",
+    "step_id": 5,
+    "expected_activity": "Put Phone Down",
+    "detected_activity": "Put Phone Down",
+    "confidence": 0.93,
+    "status": "COMPLETED"
+  }
+]

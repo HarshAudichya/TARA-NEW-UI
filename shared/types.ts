@@ -16,6 +16,52 @@ export type PublicUser = Omit<UserRecord, 'passwordHash'>;
 
 export type InferenceSource = 'fastapi' | 'client-cv' | 'demo';
 
+export type LegacyActivityCategory =
+  | 'Stand'
+  | 'Raise Both Hands'
+  | 'Hands Together'
+  | 'Raise Right Hand'
+  | 'Sit'
+  | 'Raise Left Hand'
+  | 'Pick Up Phone'
+  | 'Hold Phone'
+  | 'Raise Phone'
+  | 'Bring Phone Near Face'
+  | 'Put Phone Down'
+  | 'Pick Up Pen'
+  | 'Hold Pen'
+  | 'Move Pen'
+  | 'Write With Pen'
+  | 'Put Pen Down'
+  | 'Approach Chair'
+  | 'Move Toward Chair'
+  | 'Stand Near Chair'
+  | 'Sit On Chair'
+  | 'Stand From Chair'
+  | 'Approach Box'
+  | 'Touch Box'
+  | 'Pick Up Box'
+  | 'Hold Box'
+  | 'Move Box'
+  | 'Put Box Down'
+  | 'Pick Up Bottle'
+  | 'Hold Bottle'
+  | 'Raise Bottle'
+  | 'Move Bottle'
+  | 'Put Bottle Down'
+  | 'Pick Up Book'
+  | 'Hold Book'
+  | 'Move Book'
+  | 'Put Book Down'
+  | 'Approach Outer Box'
+  | 'Open Outer Box'
+  | 'Extract Red Box'
+  | 'Place Red Box on Rack'
+  | 'Extract Yellow Box'
+  | 'Place Yellow Box on Rack'
+  | 'Close Outer Box'
+  | 'Unknown';
+
 export type ActivityCategory =
   | 'Standing'
   | 'Walking'
@@ -30,7 +76,8 @@ export type ActivityCategory =
   | 'Interacting with a control panel'
   | 'Handling scientific instruments'
   | 'Idle / Stationary'
-  | 'Uncertain';
+  | 'Uncertain'
+  | LegacyActivityCategory;
 
 export const DEFAULT_ACTIVITY_CATEGORIES: ActivityCategory[] = [
   'Standing',
@@ -191,6 +238,13 @@ export interface FrameInferenceResult {
   evidence?: ActivityEvidence;
   recentTransitions?: ActivityTransitionRecord[];
   sceneNote?: string;
+  legacyLandmarks?: Array<{ x: number; y: number; visibility: number }>;
+  legacyDetections?: Array<{
+    class: string;
+    bbox: [number, number, number, number];
+    confidence: number;
+    engine?: string;
+  }>;
 }
 
 export interface ActivityEventRecord {
@@ -248,6 +302,7 @@ export interface ExperimentRecord {
   completionCriteria: string;
   steps: ExperimentStepDefinition[];
   status: 'Draft' | 'Scheduled' | 'Active' | 'Completed' | 'Aborted';
+  legacyGroupName?: string;
   createdAt: string;
   updatedAt: string;
 }

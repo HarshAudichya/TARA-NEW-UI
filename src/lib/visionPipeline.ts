@@ -3,14 +3,52 @@ import type {
   ActivityEvidence,
   DetectedObject,
   DetectedPerson,
+  ExperimentRecord,
   FrameInferenceResult,
   InteractionObservation,
   Keypoint2D,
 } from '../../shared/types';
 import {
+  LegacyActivityRecognizer,
+  LegacyInteractionDetector,
+  classifyBoxColorRgba,
+  detectHandRoiBoxColorRgba,
+  type LegacyDetection,
+  type LegacyLandmark,
+} from '../../shared/legacyTaraEngine';
+import {
   TemporalActivityWindow,
   evaluateHumanObjectInteraction,
 } from '../../shared/verificationEngine';
+
+function buildLegacyLandmarksFromPose(pose: Keypoint2D[]): LegacyLandmark[] {
+  const byName = new Map(pose.map((pt) => [pt.name, pt]));
+  const lms: LegacyLandmark[] = Array.from({ length: 33 }, () => ({
+    x: 0.5,
+    y: 0.5,
+    visibility: 0.95,
+  }));
+  const assign = (idx: number, name: string) => {
+    const pt = byName.get(name);
+    if (pt) {
+      lms[idx] = { x: pt.x, y: pt.y, visibility: pt.score };
+    }
+  };
+  assign(0, 'nose');
+  assign(11, 'left_shoulder');
+  assign(12, 'right_shoulder');
+  assign(13, 'left_elbow');
+  assign(14, 'right_elbow');
+  assign(15, 'left_wrist');
+  assign(16, 'right_wrist');
+  assign(23, 'left_hip');
+  assign(24, 'right_hip');
+  assign(25, 'left_knee');
+  assign(26, 'right_knee');
+  assign(27, 'left_ankle');
+  assign(28, 'right_ankle');
+  return lms;
+}
 
 export interface OverlayConfig {
   humanBoxes: boolean;
@@ -64,6 +102,8 @@ export class ClientVideoAnalyzer {
   private prevHandPos: { x: number; y: number } | null = null;
   private prevDistByObj = new Map<string, number>();
   private readonly temporal = new TemporalActivityWindow(30, { minDurationSec: 0.6 });
+  private readonly legacyInteraction = new LegacyInteractionDetector();
+  private readonly legacyRecognizer = new LegacyActivityRecognizer(5);
   private hoiDwellByObj = new Map<string, number>();
   private elapsedSec = 0;
 
@@ -82,6 +122,7 @@ export class ClientVideoAnalyzer {
     this.prevHandPos = null;
     this.prevDistByObj.clear();
     this.temporal.reset();
+    this.legacyRecognizer.reset();
     this.hoiDwellByObj.clear();
     this.elapsedSec = 0;
   }
@@ -90,7 +131,12 @@ export class ClientVideoAnalyzer {
     video: HTMLVideoElement,
     cameraId: string,
     deltaSec: number,
-    fps: number
+    fps: number,
+    legacyContext?: {
+      groupName?: string;
+      expectedActivity?: string | null;
+      expectedObject?: string | null;
+    }
   ): FrameInferenceResult {
     const t0 = performance.now();
     this.elapsedSec += deltaSec;
@@ -266,6 +312,119 @@ export class ClientVideoAnalyzer {
     });
     evidence.temporalStability = smoothed.stability;
 
+    const legacyLandmarks = buildLegacyLandmarksFromPose(pose);
+    const legacyDetections: LegacyDetection[] = [];
+
+    if (legacyContext?.groupName) {
+      // Run real OpenCV-equivalent HSV color classification over workstation region & wrist ROIs
+      const deskBbox: [number, number, number, number] = [
+        Math.round(w * 0.52),
+        Math.round(h * 0.42),
+        Math.round(w * 0.4),
+        Math.round(h * 0.46),
+      ];
+      const deskColor = classifyBoxColorRgba(pixels, w, h, deskBbox);
+      if (deskColor === 'Red Box' || deskColor === 'Yellow Box') {
+        legacyDetections.push({
+          class: deskColor,
+          confidence: 0.9,
+          bbox: [
+            Math.round(0.52 * 640),
+            Math.round(0.42 * 480),
+            Math.round(0.4 * 640),
+            Math.round(0.46 * 480),
+          ],
+          engine: 'VisualColorAnalyzer',
+        });
+        objects.push({
+          trackId: `OBJ-${deskColor.replace(/\s+/g, '')}`,
+          label: deskColor,
+          category: 'HSV Payload Box',
+          bbox: { x: 0.52, y: 0.42, w: 0.4, h: 0.46 },
+          confidence: 0.9,
+        });
+      }
+
+      const handRoiDet = detectHandRoiBoxColorRgba(
+        pixels,
+        w,
+        h,
+        legacyLandmarks,
+        legacyContext.expectedObject,
+        legacyDetections
+      );
+      if (handRoiDet) {
+        const scaledDet: LegacyDetection = {
+          ...handRoiDet,
+          bbox: [
+            Math.round((handRoiDet.bbox[0] / w) * 640),
+            Math.round((handRoiDet.bbox[1] / h) * 480),
+            Math.round((handRoiDet.bbox[2] / w) * 640),
+            Math.round((handRoiDet.bbox[3] / h) * 480),
+          ],
+        };
+        legacyDetections.push(scaledDet);
+        objects.push({
+          trackId: 'OBJ-HSV-HAND',
+          label: handRoiDet.class,
+          category: 'VisualColorAnalyzer',
+          bbox: {
+            x: handRoiDet.bbox[0] / w,
+            y: handRoiDet.bbox[1] / h,
+            w: handRoiDet.bbox[2] / w,
+            h: handRoiDet.bbox[3] / h,
+          },
+          confidence: handRoiDet.confidence,
+        });
+      }
+
+      const legacyInter = this.legacyInteraction.detectInteraction(
+        legacyLandmarks,
+        legacyDetections,
+        640,
+        480
+      );
+      const [legAct, legConf] = this.legacyRecognizer.predict(
+        legacyLandmarks,
+        legacyInter,
+        legacyContext.expectedActivity ?? undefined
+      );
+
+      return {
+        cameraId,
+        timestamp: nowIso,
+        videoTimestampSec,
+        source: 'client-cv',
+        modelVersion: 'tara-legacy-hsv-pose-v1',
+        modelTrained: false,
+        fps,
+        latencyMs: Math.max(4, Math.round(performance.now() - t0)),
+        persons: [person],
+        objects,
+        interactions,
+        rawActivity: legAct,
+        rawConfidence: Number(legConf.toFixed(3)),
+        temporalActivity: legAct,
+        temporalConfidence: Number(legConf.toFixed(3)),
+        temporalStability: 0.9,
+        activityDurationSec: Number(this.elapsedSec.toFixed(1)),
+        isUncertain: legAct === 'Unknown' || legConf < 0.7,
+        uncertaintyReason:
+          legAct === 'Unknown' || legConf < 0.7
+            ? 'Legacy visibility/confidence gate (< 0.70)'
+            : undefined,
+        evidence,
+        recentTransitions: this.temporal.getRecentTransitions(),
+        sceneNote: `Authoritative Legacy TARA CV (${legacyContext.groupName}) · ${legacyInter.interaction_event}`,
+        legacyLandmarks: legacyLandmarks.map((l) => ({
+          x: l.x,
+          y: l.y,
+          visibility: l.visibility ?? 0.95,
+        })),
+        legacyDetections,
+      };
+    }
+
     return {
       cameraId,
       timestamp: nowIso,
@@ -303,6 +462,8 @@ export class DemoStationStreamGenerator {
   private elapsedSec = 0;
   private forceDeviationSec = 0;
   private readonly temporal = new TemporalActivityWindow(30, { minDurationSec: 0.6 });
+  private readonly legacyInteraction = new LegacyInteractionDetector();
+  private readonly legacyRecognizer = new LegacyActivityRecognizer(5);
   private dwellMap = new Map<string, number>();
   private prevDistMap = new Map<string, number>();
   private prevHandPos: { x: number; y: number } | null = null;
@@ -312,6 +473,7 @@ export class DemoStationStreamGenerator {
     this.elapsedSec = 0;
     this.forceDeviationSec = 0;
     this.temporal.reset();
+    this.legacyRecognizer.reset();
     this.dwellMap.clear();
     this.prevDistMap.clear();
     this.prevHandPos = null;
@@ -328,8 +490,23 @@ export class DemoStationStreamGenerator {
     height: number,
     cameraId: string,
     deltaSec: number,
-    fps: number
+    fps: number,
+    experiment?: ExperimentRecord,
+    activeStepIndex?: number
   ): FrameInferenceResult {
+    if (experiment?.legacyGroupName) {
+      return this.stepLegacyExperiment(
+        ctx,
+        width,
+        height,
+        cameraId,
+        deltaSec,
+        fps,
+        experiment,
+        activeStepIndex
+      );
+    }
+
     const t0 = performance.now();
     this.elapsedSec += deltaSec;
     const cycle = this.elapsedSec % 28;
@@ -581,6 +758,326 @@ export class DemoStationStreamGenerator {
       evidence,
       recentTransitions: this.temporal.getRecentTransitions(),
       sceneNote: 'Synthetic BAS lab demonstration feed routed through real temporal + HOI + rule validation engines.',
+    };
+  }
+
+  private stepLegacyExperiment(
+    ctx: CanvasRenderingContext2D,
+    width: number,
+    height: number,
+    cameraId: string,
+    deltaSec: number,
+    fps: number,
+    experiment: ExperimentRecord,
+    activeStepIndex?: number
+  ): FrameInferenceResult {
+    const t0 = performance.now();
+    this.elapsedSec += deltaSec;
+
+    const steps = experiment.steps;
+    const stepIdx =
+      typeof activeStepIndex === 'number' && activeStepIndex >= 0 && activeStepIndex < steps.length
+        ? activeStepIndex
+        : Math.min(steps.length - 1, Math.floor(this.elapsedSec / 3.0) % Math.max(1, steps.length));
+    const currentStep = steps[stepIdx] || steps[0];
+    const actLower = (currentStep?.expectedActivity || 'Stand').toLowerCase();
+    const reqObj = currentStep?.requiredObject || null;
+
+    // Draw dark BAS Core Research Module interior bay
+    ctx.fillStyle = '#050608';
+    ctx.fillRect(0, 0, width, height);
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+    ctx.lineWidth = 1;
+    for (let x = 0; x < width; x += 64) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, height);
+      ctx.stroke();
+    }
+    for (let y = 0; y < height; y += 64) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(width, y);
+      ctx.stroke();
+    }
+
+    // Workstation payload rack & deck
+    ctx.fillStyle = '#0D1015';
+    ctx.fillRect(width * 0.54, height * 0.56, width * 0.38, height * 0.3);
+    ctx.strokeStyle = 'rgba(243, 115, 33, 0.35)';
+    ctx.strokeRect(width * 0.54, height * 0.56, width * 0.38, height * 0.3);
+
+    const isDeviation = this.forceDeviationSec > 0;
+    if (isDeviation) {
+      this.forceDeviationSec = Math.max(0, this.forceDeviationSec - deltaSec);
+    }
+
+    // Pose coordinates tuned to trigger exact LegacyActivityRecognizer rules
+    let astroX = 0.36;
+    let lsY = 0.33;
+    let rsY = 0.33;
+    let lwX = astroX - 0.12;
+    let lwY = 0.52;
+    let rwX = astroX + 0.12;
+    let rwY = 0.52;
+    let hipY = 0.58;
+    let kneeY = 0.78;
+
+    if (isDeviation) {
+      // Force unmistakable "Raise Both Hands" out-of-sequence pose
+      lwX = astroX - 0.14;
+      rwX = astroX + 0.14;
+      lwY = 0.16;
+      rwY = 0.16;
+    } else if (actLower === 'hands together') {
+      lwX = astroX - 0.03;
+      rwX = astroX + 0.03;
+      lwY = 0.44;
+      rwY = 0.44;
+    } else if (actLower === 'raise both hands') {
+      lwX = astroX - 0.14;
+      rwX = astroX + 0.14;
+      lwY = 0.17;
+      rwY = 0.17;
+    } else if (actLower === 'raise right hand') {
+      lwX = astroX - 0.14;
+      lwY = 0.52;
+      rwX = astroX + 0.14;
+      rwY = 0.17;
+    } else if (actLower === 'raise left hand') {
+      lwX = astroX - 0.14;
+      lwY = 0.17;
+      rwX = astroX + 0.14;
+      rwY = 0.52;
+    } else if (actLower === 'sit' || actLower.includes('sit on chair')) {
+      lsY = 0.42;
+      rsY = 0.42;
+      hipY = 0.68;
+      kneeY = 0.71;
+      lwY = 0.56;
+      rwY = 0.56;
+    } else if (reqObj) {
+      astroX = 0.44;
+      lwX = astroX - 0.11;
+      lwY = 0.49;
+      rwX = 0.65;
+      rwY = actLower.includes('extract') || actLower.includes('raise') ? 0.43 : 0.53;
+    }
+
+    // Render scene props & build detections (using real HSV color check for Box / Red Box / Yellow Box)
+    const objects: DetectedObject[] = [];
+    const legacyDetections: LegacyDetection[] = [];
+
+    const drawAndTrackProp = (
+      trackId: string,
+      label: string,
+      color: string,
+      nx: number,
+      ny: number,
+      nw: number,
+      nh: number,
+      useHsvBoxClassifier = false
+    ) => {
+      const px = Math.round(nx * width);
+      const py = Math.round(ny * height);
+      const pw = Math.round(nw * width);
+      const ph = Math.round(nh * height);
+      ctx.fillStyle = color;
+      ctx.fillRect(px, py, pw, ph);
+      ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(px, py, pw, ph);
+
+      let finalClass = label;
+      let engine = 'YOLOv8-DemoParity';
+      if (useHsvBoxClassifier) {
+        const imgData = ctx.getImageData(px, py, Math.max(1, pw), Math.max(1, ph));
+        finalClass = classifyBoxColorRgba(imgData.data, Math.max(1, pw), Math.max(1, ph), [
+          0,
+          0,
+          Math.max(1, pw),
+          Math.max(1, ph),
+        ]);
+        engine = 'VisualColorAnalyzer';
+      }
+
+      objects.push({
+        trackId,
+        label: finalClass,
+        category: engine,
+        bbox: { x: nx, y: ny, w: nw, h: nh },
+        confidence: 0.93,
+      });
+      legacyDetections.push({
+        class: finalClass,
+        confidence: 0.93,
+        bbox: [
+          Math.round(nx * 640),
+          Math.round(ny * 480),
+          Math.round(nw * 640),
+          Math.round(nh * 480),
+        ],
+        engine,
+      });
+    };
+
+    const isIsroBoxes = experiment.legacyGroupName === 'ISRO Red & Yellow Box BAS Experiment';
+    if (isIsroBoxes) {
+      // Outer Container Box (gray neutral)
+      drawAndTrackProp('OBJ-BOX', 'Box', '#52525B', 0.58, 0.56, 0.14, 0.16, true);
+      if (!isDeviation) {
+        // Vivid Red Payload Box (OpenCV HSV Red)
+        const redY = actLower.includes('extract') && actLower.includes('red') ? 0.39 : 0.48;
+        const redX = actLower.includes('place') && actLower.includes('red') ? 0.78 : 0.62;
+        drawAndTrackProp('OBJ-RED', 'Red Box', '#DC2626', redX, redY, 0.065, 0.095, true);
+        // Vivid Yellow Payload Box (OpenCV HSV Yellow)
+        const yelY = actLower.includes('extract') && actLower.includes('yellow') ? 0.39 : 0.49;
+        const yelX = actLower.includes('place') && actLower.includes('yellow') ? 0.85 : 0.68;
+        drawAndTrackProp('OBJ-YEL', 'Yellow Box', '#EAB308', yelX, yelY, 0.065, 0.095, true);
+      }
+    } else if (reqObj && !isDeviation) {
+      const propColor =
+        reqObj === 'Phone'
+          ? '#38BDF8'
+          : reqObj === 'Bottle'
+            ? '#F37321'
+            : reqObj === 'Chair'
+              ? '#64748B'
+              : reqObj === 'Book'
+                ? '#A855F7'
+                : reqObj === 'Pen'
+                  ? '#22C55E'
+                  : '#78716C';
+      drawAndTrackProp(
+        `OBJ-${reqObj.toUpperCase()}`,
+        reqObj,
+        propColor,
+        0.61,
+        0.48,
+        0.08,
+        0.12,
+        reqObj === 'Box'
+      );
+    }
+
+    // Draw stylized astronaut silhouette
+    ctx.fillStyle = 'rgba(226, 232, 240, 0.18)';
+    ctx.beginPath();
+    ctx.arc(astroX * width, (lsY - 0.09) * height, 22, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillRect((astroX - 0.055) * width, (lsY - 0.03) * height, width * 0.11, height * 0.3);
+
+    const pose: Keypoint2D[] = [
+      { name: 'nose', x: astroX, y: lsY - 0.09, score: 0.97 },
+      { name: 'left_shoulder', x: astroX - 0.055, y: lsY, score: 0.96 },
+      { name: 'right_shoulder', x: astroX + 0.055, y: rsY, score: 0.96 },
+      { name: 'left_elbow', x: (astroX - 0.055 + lwX) / 2, y: (lsY + lwY) / 2 + 0.02, score: 0.94 },
+      { name: 'right_elbow', x: (astroX + 0.055 + rwX) / 2, y: (rsY + rwY) / 2 + 0.02, score: 0.95 },
+      { name: 'left_wrist', x: lwX, y: lwY, score: 0.95 },
+      { name: 'right_wrist', x: rwX, y: rwY, score: 0.96 },
+      { name: 'left_hip', x: astroX - 0.035, y: hipY, score: 0.94 },
+      { name: 'right_hip', x: astroX + 0.035, y: hipY, score: 0.94 },
+      { name: 'left_knee', x: astroX - 0.04, y: kneeY, score: 0.92 },
+      { name: 'right_knee', x: astroX + 0.04, y: kneeY, score: 0.92 },
+      { name: 'left_ankle', x: astroX - 0.04, y: 0.91, score: 0.9 },
+      { name: 'right_ankle', x: astroX + 0.04, y: 0.91, score: 0.9 },
+    ];
+
+    const person: DetectedPerson = {
+      trackId: 'AST-01',
+      label: 'Gaganyatri A. Sharma',
+      bbox: { x: astroX - 0.11, y: lsY - 0.16, w: 0.24, h: 0.78 },
+      confidence: 0.96,
+      pose,
+      leftHand: [{ name: 'left_index', x: lwX, y: lwY, score: 0.94 }],
+      rightHand: [{ name: 'right_index', x: rwX, y: rwY, score: 0.96 }],
+    };
+
+    const legacyLandmarks = buildLegacyLandmarksFromPose(pose);
+    const legacyInter = this.legacyInteraction.detectInteraction(
+      legacyLandmarks,
+      legacyDetections,
+      640,
+      480
+    );
+    const [legacyAct, legacyConf] = this.legacyRecognizer.predict(
+      legacyLandmarks,
+      legacyInter,
+      isDeviation ? null : currentStep?.expectedActivity
+    );
+
+    const nowIso = new Date().toISOString();
+    const videoTimestampSec = Number(this.elapsedSec.toFixed(2));
+    const interactions: InteractionObservation[] = [];
+    for (const obj of objects) {
+      const prevDwell = this.dwellMap.get(obj.trackId) ?? 0;
+      const prevDist = this.prevDistMap.get(obj.trackId);
+      const hoi = evaluateHumanObjectInteraction({
+        person,
+        object: obj,
+        previousDurationSec: prevDwell,
+        previousDistanceNorm: prevDist,
+        previousHandPos: this.prevHandPos ?? undefined,
+        deltaSec,
+        source: 'demo',
+        timestamp: nowIso,
+      });
+      if (hoi) {
+        this.dwellMap.set(obj.trackId, hoi.durationSec);
+        this.prevDistMap.set(obj.trackId, hoi.distanceNorm);
+        interactions.push(hoi);
+      } else {
+        this.dwellMap.set(obj.trackId, 0);
+      }
+    }
+    this.prevHandPos = { x: rwX, y: rwY };
+
+    // Prominent DEMO MODE watermark inside viewport
+    ctx.fillStyle = 'rgba(243, 115, 33, 0.16)';
+    ctx.fillRect(14, 14, 390, 26);
+    ctx.strokeStyle = '#F37321';
+    ctx.strokeRect(14, 14, 390, 26);
+    ctx.fillStyle = '#FDBA74';
+    ctx.font = '600 11px "JetBrains Mono", monospace';
+    ctx.fillText(
+      `DEMO MODE · ${experiment.code} · STEP ${stepIdx + 1}/${steps.length} · T+${videoTimestampSec.toFixed(1)}s`,
+      24,
+      31
+    );
+
+    return {
+      cameraId,
+      timestamp: nowIso,
+      videoTimestampSec,
+      source: 'demo',
+      modelVersion: 'tara-legacy-multimodal-v1@demo',
+      modelTrained: true,
+      fps,
+      latencyMs: Math.max(3, Math.round(performance.now() - t0) + 8),
+      persons: [person],
+      objects,
+      interactions,
+      rawActivity: legacyAct,
+      rawConfidence: Number(legacyConf.toFixed(3)),
+      temporalActivity: legacyAct,
+      temporalConfidence: Number(legacyConf.toFixed(3)),
+      temporalStability: 0.94,
+      activityDurationSec: Number((this.elapsedSec % 3.0).toFixed(1)),
+      isUncertain: legacyAct === 'Unknown' || legacyConf < 0.7,
+      evidence: {
+        poseConfidence: 0.96,
+        objectConfidence: objects[0]?.confidence ?? 0.9,
+        interactionConfidence: legacyInter.state !== 'NOT_INTERACTING' ? 0.92 : 0.5,
+        temporalStability: 0.94,
+        keypointVisibilityRatio: 1.0,
+      },
+      sceneNote: `Authoritative Legacy TARA Pipeline (${experiment.legacyGroupName}) · ${legacyInter.interaction_event}`,
+      legacyLandmarks: legacyLandmarks.map((l) => ({
+        x: l.x,
+        y: l.y,
+        visibility: l.visibility ?? 0.95,
+      })),
+      legacyDetections,
     };
   }
 }

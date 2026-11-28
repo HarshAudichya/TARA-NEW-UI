@@ -17,6 +17,7 @@ import {
   type VerificationRunState,
 } from '../../../shared/types';
 import { createVerificationRun } from '../../../shared/verificationEngine';
+import { buildLegacyExperimentRecords } from '../../../shared/legacyTaraEngine';
 
 export interface TaraDatabaseState {
   adminClaimed: boolean;
@@ -39,6 +40,26 @@ export interface TaraDatabaseState {
 
 const DATA_DIR = path.resolve(process.cwd(), 'data');
 const STORE_PATH = path.join(DATA_DIR, 'tara-db.json');
+
+function ensureLegacyExperimentsSeeded(state: TaraDatabaseState): boolean {
+  const missionId = state.missions[0]?.id || 'mis-bas-01';
+  const legacyExps = buildLegacyExperimentRecords(missionId);
+  let mutated = false;
+
+  for (const legacyExp of legacyExps) {
+    if (!state.experiments.some((e) => e.id === legacyExp.id)) {
+      state.experiments.push(legacyExp);
+      mutated = true;
+    }
+    if (!state.verificationRuns.some((r) => r.experimentId === legacyExp.id)) {
+      state.verificationRuns.push(
+        createVerificationRun(legacyExp, 'demo', undefined, state.config.activeModelId)
+      );
+      mutated = true;
+    }
+  }
+  return mutated;
+}
 
 function createInitialSeedState(): TaraDatabaseState {
   const now = new Date().toISOString();
@@ -546,7 +567,7 @@ function createInitialSeedState(): TaraDatabaseState {
     activityCategories: [...DEFAULT_ACTIVITY_CATEGORIES],
   };
 
-  return {
+  const initialState: TaraDatabaseState = {
     adminClaimed: false,
     users: [],
     missions: [mission1, mission2],
@@ -568,6 +589,8 @@ function createInitialSeedState(): TaraDatabaseState {
       processingFailures: 0,
     },
   };
+  ensureLegacyExperimentsSeeded(initialState);
+  return initialState;
 }
 
 class TaraStore {
@@ -616,6 +639,9 @@ class TaraStore {
               activity: parsed.config.minActivityConfidence || DEFAULT_CONFIDENCE_THRESHOLDS.activity,
               stepVerification: parsed.config.minActivityConfidence || DEFAULT_CONFIDENCE_THRESHOLDS.stepVerification,
             };
+          }
+          if (ensureLegacyExperimentsSeeded(parsed)) {
+            this.persist(parsed);
           }
           return parsed;
         }

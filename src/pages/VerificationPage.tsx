@@ -89,6 +89,21 @@ export function VerificationPage() {
     [experiments, selectedExpId]
   );
 
+  const availableActivities = useMemo(() => {
+    const expActs = currentExperiment ? currentExperiment.steps.map((s) => s.expectedActivity) : [];
+    return Array.from(new Set<ActivityCategory>([...expActs, ...DEFAULT_ACTIVITY_CATEGORIES]));
+  }, [currentExperiment]);
+
+  useEffect(() => {
+    if (!currentExperiment) return;
+    const activeIdx = currentRun?.currentStepIndex ?? 0;
+    const step = currentExperiment.steps[activeIdx] || currentExperiment.steps[0];
+    if (step) {
+      setTestActivity(step.expectedActivity);
+      setTestObject(step.requiredObject || '');
+    }
+  }, [currentExperiment?.id]);
+
   const handleConfirmStep = async (stepId: string) => {
     if (!selectedExpId) return;
     try {
@@ -592,7 +607,7 @@ export function VerificationPage() {
               onChange={(e) => setTestActivity(e.target.value as ActivityCategory)}
               className="w-full bg-[#000000] border border-[#22252E] px-3 py-2 text-xs text-white outline-none focus:border-[#F37321]"
             >
-              {DEFAULT_ACTIVITY_CATEGORIES.map((c) => (
+              {availableActivities.map((c) => (
                 <option key={c} value={c}>
                   {c}
                 </option>

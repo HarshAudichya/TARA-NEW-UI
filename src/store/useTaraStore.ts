@@ -208,6 +208,19 @@ export const useTaraStore = create<TaraState>((set, get) => ({
       }));
     });
 
+    socketInstance.on('legacy:voice_alert', (payload: { message?: string }) => {
+      if (!get().enableVoiceAlerts || !payload?.message) return;
+      if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+      try {
+        const utterance = new SpeechSynthesisUtterance(payload.message);
+        utterance.rate = 1.0;
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(utterance);
+      } catch {
+        // Ignore TTS error if browser blocks autoplay speech
+      }
+    });
+
     socketInstance.on('system.health.updated', (health: SystemHealthStatus) => {
       set({ health });
     });

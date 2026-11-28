@@ -6,6 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.routes.health import router as health_router
 from app.api.routes.inference import pose_estimator, router as inference_router
+from app.api.routes.legacy import router as legacy_router
 from app.streaming.camera_manager import camera_manager
 
 
@@ -32,3 +33,4 @@ app.add_middleware(
 
 app.include_router(health_router)
 app.include_router(inference_router)
+app.include_router(legacy_router)

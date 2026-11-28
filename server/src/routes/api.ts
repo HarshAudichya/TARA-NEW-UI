@@ -578,6 +578,7 @@ apiRouter.post(
     if (idx === -1) state.verificationRuns.unshift(fresh);
     else state.verificationRuns[idx] = fresh;
     exp.status = 'Active';
+    aiBridge.resetLegacySession(exp.id);
     taraStore.save();
     aiBridge.emitEvent('experiment.step.started', { experimentId: exp.id, run: fresh });
     aiBridge.emitEvent('experiment:step_started', { experimentId: exp.id, run: fresh });
@@ -653,6 +654,7 @@ apiRouter.post(
     } else {
       state.verificationRuns[idx] = fresh;
     }
+    aiBridge.resetLegacySession(exp.id);
     taraStore.save();
     aiBridge.emitEvent('experiment.step.started', { experimentId: exp.id, run: fresh });
     aiBridge.emitEvent('experiment:step_started', { experimentId: exp.id, run: fresh });
@@ -826,9 +828,142 @@ apiRouter.post('/ai/ingest-observation', requireAuth, (req, res) => {
     videoTimestampSec: typeof body.videoTimestampSec === 'number' ? Math.max(0, body.videoTimestampSec) : undefined,
     evidence: body.evidence && typeof body.evidence === 'object' ? body.evidence : undefined,
     modelVersion: typeof body.modelVersion === 'string' ? body.modelVersion : undefined,
+    legacyLandmarks: Array.isArray(body.legacyLandmarks) ? body.legacyLandmarks : undefined,
+    legacyDetections: Array.isArray(body.legacyDetections) ? body.legacyDetections : undefined,
   });
 
   res.json(result);
+});
+
+// ============================================================================
+// AUTHORITATIVE LEGACY TARA PIPELINE API ROUTES (/api/legacy/*)
+// ============================================================================
+
+apiRouter.get('/legacy/groups', requireAuth, (_req, res) => {
+  const groups = aiBridge.getLegacyGroups();
+  res.json({
+    groups: Object.keys(groups),
+    definitions: groups,
+  });
+});
+
+apiRouter.get('/legacy/status', requireAuth, (req, res) => {
+  const experimentId = typeof req.query.experimentId === 'string' ? req.query.experimentId : undefined;
+  res.json(aiBridge.getLegacyStatus(experimentId));
+});
+
+apiRouter.post('/legacy/evaluate', requireAuth, async (req, res) => {
+  const body = req.body || {};
+  const result = await aiBridge.evaluateLegacyPayload({
+    experimentId: typeof body.experimentId === 'string' ? body.experimentId : undefined,
+    groupName: typeof body.groupName === 'string' ? body.groupName : undefined,
+    landmarks: Array.isArray(body.landmarks) ? body.landmarks : undefined,
+    detections: Array.isArray(body.detections) ? body.detections : [],
+    overrideActivity: typeof body.activity === 'string' ? body.activity : undefined,
+    overrideConfidence: typeof body.confidence === 'number' ? body.confidence : undefined,
+    width: typeof body.width === 'number' ? body.width : 640,
+    height: typeof body.height === 'number' ? body.height : 480,
+    fps: typeof body.fps === 'number' ? body.fps : 30,
+  });
+  res.json(result);
+});
+
+apiRouter.post('/legacy/reset', requireAuth, (req, res) => {
+  const key =
+    typeof req.body?.experimentId === 'string'
+      ? req.body.experimentId
+      : typeof req.body?.groupName === 'string'
+        ? req.body.groupName
+        : 'exp-legacy-isro-red-yellow-box';
+  aiBridge.resetLegacySession(key);
+  res.json({ ok: true, status: aiBridge.getLegacyStatus(key) });
+});
+
+apiRouter.get('/legacy/logs', requireAuth, (req, res) => {
+  const dateStr = typeof req.query.date === 'string' ? req.query.date : undefined;
+  res.json({ events: aiBridge.getLegacyLogs(dateStr) });
+});
+
+apiRouter.post('/legacy/logs/append', requireAuth, (req, res) => {
+  const b = req.body || {};
+  const entry = {
+    timestamp:
+      typeof b.timestamp === 'string' && b.timestamp.trim()
+        ? b.timestamp.trim().slice(0, 32)
+        : new Date().toISOString().replace('T', ' ').slice(0, 19),
+    step_id: Number(b.step_id) || 1,
+    expected_activity: typeof b.expected_activity === 'string' ? b.expected_activity.slice(0, 120) : '',
+    detected_activity: typeof b.detected_activity === 'string' ? b.detected_activity.slice(0, 120) : 'Unknown',
+    confidence: Math.max(0, Math.min(1, Number(b.confidence) || 0)),
+    status: b.status === 'OUT_OF_SEQUENCE' ? ('OUT_OF_SEQUENCE' as const) : ('COMPLETED' as const),
+  };
+  aiBridge.appendLegacyLog(entry);
+  res.status(201).json({ entry });
+});
+
+apiRouter.get('/legacy/dataset/stats', requireAuth, (req, res) => {
+  const groupName =
+    typeof req.query.group === 'string' && req.query.group
+      ? req.query.group
+      : 'ISRO Red & Yellow Box BAS Experiment';
+  res.json({
+    group: groupName,
+    stats: aiBridge.getLegacyDatasetStats(groupName),
+  });
+});
+
+apiRouter.post('/legacy/dataset/save', requireAuth, (req, res) => {
+  const b = req.body || {};
+  const groupName =
+    typeof b.groupName === 'string' && b.groupName
+      ? b.groupName
+      : 'ISRO Red & Yellow Box BAS Experiment';
+  const label = typeof b.label === 'string' && b.label ? b.label : 'Unknown';
+  const imageBase64 = typeof b.imageBase64 === 'string' ? b.imageBase64 : undefined;
+  const metadata = b.metadata && typeof b.metadata === 'object' ? b.metadata : {};
+  const out = aiBridge.saveLegacyDatasetSample({ groupName, label, imageBase64, metadata });
+  res.status(201).json(out);
+});
+
+apiRouter.post('/legacy/dataset/clear', requireAuth, (req, res) => {
+  const b = req.body || {};
+  const groupName = typeof b.groupName === 'string' ? b.groupName : undefined;
+  const groupOnly = Boolean(b.groupOnly);
+  const out = aiBridge.clearLegacyDataset(groupName, groupOnly);
+  res.json(out);
+});
+
+apiRouter.post('/legacy/process-frame', requireAuth, async (req, res) => {
+  const b = req.body || {};
+  const imageBase64 = typeof b.imageBase64 === 'string' ? b.imageBase64 : '';
+  const groupName =
+    typeof b.groupName === 'string' && b.groupName
+      ? b.groupName
+      : 'ISRO Red & Yellow Box BAS Experiment';
+  if (!imageBase64) {
+    res.status(400).json({ error: 'imageBase64 is required.' });
+    return;
+  }
+  const out = await aiBridge.proxyLegacyFrameToPython({ imageBase64, groupName });
+  if (!out.online) {
+    res.status(503).json({ online: false, error: 'Python YOLOv8n AI microservice is offline.' });
+    return;
+  }
+  res.json(out);
+});
+
+apiRouter.get('/legacy/telemetry', requireAuth, (req, res) => {
+  const experimentId = typeof req.query.experimentId === 'string' ? req.query.experimentId : undefined;
+  res.json(aiBridge.getLegacyStatus(experimentId).telemetry);
+});
+
+apiRouter.get('/legacy/report/:experimentId', requireAuth, (req: AuthenticatedRequest, res) => {
+  const html = aiBridge.generateLegacyHtmlReport(
+    String(req.params.experimentId),
+    req.user?.name || 'ISRO Astronaut Crew Payload Specialist'
+  );
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.send(html);
 });
 
 apiRouter.post('/monitoring/session-state', requireAuth, (req, res) => {
